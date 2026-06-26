@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bank Exam Quiz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* ========================= */
+/* TIMER AREA */
+/* ========================= */
+
+#timer-container{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#f4f6f9;
+    padding-bottom:10px;
+}
+
+#timer{
+    background:#222;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.timer-buttons{
+    text-align:center;
+}
+
+#pauseBtn,
+#resumeBtn{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+#pauseBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#resumeBtn{
+    background:#28a745;
+    color:white;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question h3{
+    margin-bottom:15px;
+}
+
+.option{
+    display:block;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#f0f0f0;
+}
+
+.selected{
+    background:#cfe2ff;
+    border:2px solid #0d6efd;
+}
+
+.mark-btn{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+}
+
+.marked{
+    background:#ffcc80 !important;
+}
+
+.review-marked{
+    background:#e0e0e0 !important;
+    border:2px solid #9e9e9e;
+}
+
+.clear-btn{
+    margin-top:10px;
+    margin-left:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#dc3545;
+    color:white;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.result-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.review-btn{
+    padding:12px 20px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.review-question{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+.unanswered{
+    color:orange;
+    font-weight:bold;
+}
+
+.correct-answer{
+    background:#d4edda;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.disabled-option{
+    pointer-events:none;
+    opacity:0.6;
+}
+
+.disabled-btn{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bank Exam MCQ Quiz</h1>
+
+<!-- ========================= -->
+<!-- TIMER -->
+<!-- ========================= -->
+
+<div id="timer-container">
+
+    <div id="timer">
+        Time Left: 20:00
+    </div>
+
+    <div class="timer-buttons">
+
+        <button id="pauseBtn" onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeTimer()" disabled>
+            Resume
+        </button>
+
+    </div>
+
+</div>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="submitQuiz()">
+Submit Quiz
+</button>
+
+</div>
+
+<script>
+
+// ===============================
+// QUESTIONS AREA
+// ===============================
+
+const questions = [
+
+{
+q:"The Department for Promotion of Industry and Internal Trade (DPIIT), functioning under the Ministry of Commerce and Industry, has released detailed operational guidelines for implementing the Bharat Audyogik Vikas Yojana (BHAVYA) Scheme. The scheme primarily seeks to strengthen India's manufacturing ecosystem by developing investment-ready industrial infrastructure. Which of the following best describes the total number of industrial parks proposed to be developed under the scheme between 2026-27 and 2031-32?",
+options:["75 Industrial Parks","90 Industrial Parks","100 Industrial Parks","125 Industrial Parks"],
+answer:2
+},
+{
+q:"As per the operational guidelines issued by the Department for Promotion of Industry and Internal Trade (DPIIT) for the Bharat Audyogik Vikas Yojana (BHAVYA), the first phase of implementation will involve the development of industrial parks through a challenge-based selection process. Up to how many industrial parks are proposed to be covered during this first phase?",
+options:["30","40","50","60"],
+answer:2
+},
+{
+q:"The Bharat Audyogik Vikas Yojana (BHAVYA) aims to create world-class industrial infrastructure with plug-and-play facilities. Which one of the following organizations has been designated as the Project Management Agency (PMA) for implementing the scheme?",
+options:["Invest India","National Industrial Corridor Development Corporation (NICDC)","National Highways Logistics Management Limited (NHLML)","Small Industries Development Bank of India (SIDBI)"],
+answer:1
+},
+{
+q:"Under the implementation framework of the BHAVYA Scheme, individual industrial park projects will be executed through which of the following institutional mechanisms?",
+options:["District Industrial Promotion Committees","State Industrial Development Authorities","Special Purpose Vehicles (SPVs)","National Investment and Infrastructure Fund (NIIF)"],
+answer:2
+},
+{
+q:"Which of the following is NOT one of the primary objectives of the Bharat Audyogik Vikas Yojana (BHAVYA) launched by the Department for Promotion of Industry and Internal Trade (DPIIT)?",
+options:["Strengthening India's manufacturing ecosystem","Attracting domestic and foreign investments","Expanding agricultural procurement infrastructure","Supporting the Make in India initiative"],
+answer:2
+},
+{
+q:"The BHAVYA Scheme emphasizes the development of industrial parks equipped with plug-and-play infrastructure. Which one of the following facilities is specifically envisaged under this infrastructure model?",
+options:["Dedicated defence manufacturing corridors only","Roads, power, water supply, digital connectivity and pre-approved facilities","Exclusive export processing zones without domestic industries","Inland water transport terminals in every industrial park"],
+answer:1
+},
+{
+q:"The National Industrial Corridor Development Corporation (NICDC), entrusted with implementing the BHAVYA Scheme, functions under which of the following departments?",
+options:["Department of Heavy Industry","Department for Promotion of Industry and Internal Trade (DPIIT)","Department of Economic Affairs","Department of Public Enterprises"],
+answer:1
+},
+{
+q:"The BHAVYA Scheme has been introduced with an estimated financial outlay aimed at developing world-class industrial infrastructure across the country. Approximately what is the total outlay of the scheme?",
+options:["₹25,000 crore","₹30,000 crore","₹33,660 crore","₹40,000 crore"],
+answer:2
+},
+{
+q:"India's cold-water fisheries have emerged as an important pillar of the country's Blue Economy, contributing to livelihoods, biodiversity conservation and sustainable mountain development. These fisheries are predominantly practiced in which of the following ecosystems?",
+options:["Coastal estuaries and mangrove forests","High-altitude rivers, streams, lakes and reservoirs","Deep-sea offshore waters only","Artificial marine aquaculture parks"],
+answer:1
+},
+{
+q:"According to the Department of Fisheries, more than how many cold-water fish species have been identified in India?",
+options:["Around 150","More than 220","More than 278","Nearly 350"],
+answer:2
+},
+{
+q:"Which one of the following fish species is NOT among the major species commonly associated with India's cold-water fisheries?",
+options:["Rainbow Trout","Golden Mahseer","Snow Trout","Rohu"],
+answer:3
+},
+{
+q:"According to the latest production estimates for 2024-25, India's total fish production has reached which of the following levels?",
+options:["175.50 lakh tonnes","185.20 lakh tonnes","197.75 lakh tonnes","210.40 lakh tonnes"],
+answer:2
+},
+{
+q:"The contribution of cold-water fisheries to India's inland fish production is estimated to be approximately:",
+options:["1%","3%","7%","10%"],
+answer:1
+},
+{
+q:"India's national trout production during 2024-25 has been estimated at nearly:",
+options:["3,000 metric tonnes","4,500 metric tonnes","6,000 metric tonnes","9,000 metric tonnes"],
+answer:2
+},
+{
+q:"Which of the following States/Union Territories is NOT among the leading regions identified for the development of cold-water fisheries in India?",
+options:["Ladakh","Himachal Pradesh","Uttarakhand","Telangana"],
+answer:3
+},
+{
+q:"The Pradhan Mantri Matsya Sampada Yojana (PMMSY) has approved investments across the country to strengthen the fisheries sector. Approximately what is the total approved investment under PMMSY?",
+options:["₹15,250 crore","₹18,750 crore","₹21,963.48 crore","₹25,500 crore"],
+answer:2
+},
+{
+q:"The cold-water fish-producing States and Union Territories have received financial support exceeding which of the following amounts under the fisheries sector initiatives?",
+options:["₹3,500 crore","₹4,750 crore","₹5,638.76 crore","₹6,950 crore"],
+answer:2
+},
+{
+q:"The Pradhan Mantri Matsya Kisan Samridhi Sah-Yojana (PM-MKSSY) has been launched with an overall financial outlay of:",
+options:["₹4,000 crore","₹5,000 crore","₹6,000 crore","₹8,000 crore"],
+answer:2
+},
+{
+q:"The Fisheries and Aquaculture Infrastructure Development Fund (FIDF) has approved projects worth approximately:",
+options:["₹5,980 crore","₹6,850 crore","₹7,761.78 crore","₹9,250 crore"],
+answer:2
+},
+{
+q:"The Central Board of Direct Taxes (CBDT) has directed banks, mutual funds, companies and other reporting entities to file accurate Statements of Financial Transactions (SFTs) so that taxpayers receive correct information in their Annual Information Statement (AIS). The deadline prescribed for filing these error-free SFTs is:",
+options:["30 April 2026","15 May 2026","31 May 2026","30 June 2026"],
+answer:2
+},
+{
+q:"The Central Board of Direct Taxes (CBDT) has directed banks, mutual funds, companies and other reporting entities to file accurate Statements of Financial Transactions (SFTs). Which of the following high-value transactions is specifically covered under the SFT reporting requirements?",
+options:["Mutual fund investments, securities trading, property purchases and foreign exchange transactions","GST return filings and customs duty payments","Corporate dividend declarations and employee provident fund contributions","Electricity bill payments and municipal tax collections"],
+answer:0
+},
+{
+q:"To improve the accuracy of taxpayers' Annual Information Statements (AIS), the Central Board of Direct Taxes (CBDT) advised reporting entities to undertake which of the following measures before filing Statements of Financial Transactions (SFTs)?",
+options:["GST reconciliation and Aadhaar authentication","PAN validation and data reconciliation","Digital signature verification and e-KYC updation","Bank account seeding and income verification"],
+answer:1
+},
+{
+q:"The Central Board of Direct Taxes (CBDT), which recently directed reporting entities to submit error-free Statements of Financial Transactions (SFTs), functions under which of the following departments?",
+options:["Department of Expenditure","Department of Economic Affairs","Department of Revenue","Department of Financial Services"],
+answer:2
+},
+{
+q:"While addressing the 37th SIDBI Foundation Day in Mumbai, Union Finance Minister Nirmala Sitharaman referred to India's external economic challenges as the '3Fs'. Which of the following correctly represents these three challenges?",
+options:["Food, Finance and Freight","Fuel, Fertiliser and Foreign Exchange","Fiscal Deficit, Food Security and Forex","Fuel, Freight and Fiscal Management"],
+answer:1
+},
+{
+q:"According to Finance Minister Nirmala Sitharaman, the recent increase in India's foreign exchange (Forex) requirement has primarily been attributed to which of the following factors?",
+options:["Higher imports of defence equipment","Increase in gold imports","Rising overseas education expenditure","Growth in software service imports"],
+answer:1
+},
+{
+q:"During the 37th SIDBI Foundation Day celebrations, the Finance Minister stated that the Government had created an Economic Stabilisation Fund to address external economic pressures. What is the size of this fund?",
+options:["₹50,000 crore","₹75,000 crore","₹1 lakh crore","₹1.5 lakh crore"],
+answer:2
+},
+{
+q:"The Emergency Credit Line Guarantee Scheme (ECLGS) 5.0 aims to strengthen credit support for Micro, Small and Medium Enterprises (MSMEs). According to the announcement, the scheme seeks to provide additional credit of:",
+options:["₹1.25 lakh crore","₹1.75 lakh crore","₹2.00 lakh crore","₹2.55 lakh crore"],
+answer:3
+},
+{
+q:"The Small Industries Development Bank of India (SIDBI), whose Foundation Day was recently celebrated, was established in which of the following years?",
+options:["1985","1988","1990","1992"],
+answer:2
+},
+{
+q:"The Department of Telecommunications (DoT) has introduced several citizen-friendly reforms under the Prime Minister's Wi-Fi Access Network Interface (PM-WANI). Which of the following reforms enables authentication for laptops and secondary devices?",
+options:["Biometric authentication","QR-based authentication","Aadhaar-based authentication","OTP through DigiLocker"],
+answer:1
+},
+{
+q:"As part of the latest reforms introduced under the Prime Minister's Wi-Fi Access Network Interface (PM-WANI), which of the following Wi-Fi validity plans have been newly introduced?",
+options:["10-minute, 20-minute and 45-minute plans","15-minute, 30-minute and 60-minute plans","30-minute, 90-minute and 120-minute plans","1-hour, 3-hour and 6-hour plans"],
+answer:1
+},
+{
+q:"The Department of Telecommunications (DoT) has directed all Public Data Offices under PM-WANI to standardize hotspot names. What terminology is used for these standardized hotspot names?",
+options:["Access Point IDs","SSIDs","MAC Identifiers","Network Gateway IDs"],
+answer:1
+},
+{
+q:"The reforms announced by the Department of Telecommunications (DoT) under the Prime Minister's Wi-Fi Access Network Interface (PM-WANI) are scheduled to be implemented within what time frame from 22 May 2026?",
+options:["Four weeks","Six weeks","Eight weeks","Twelve weeks"],
+answer:2
+},
+{
+q:"The Prime Minister's Wi-Fi Access Network Interface (PM-WANI), which recently underwent major reforms, was originally launched in which year to expand public Wi-Fi access across India?",
+options:["2018","2019","2020","2021"],
+answer:2
+},
+{
+q:"Researchers at the Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR) have developed the Cleavable Light-Erased Antibody Reporter (CLEAR) technology. What is the primary purpose of this technology?",
+options:["Gene editing using CRISPR","Visualization of numerous proteins in a single biological sample","Production of synthetic antibodies","Rapid DNA sequencing in field laboratories"],
+answer:1
+},
+{
+q:"The recently developed Cleavable Light-Erased Antibody Reporter (CLEAR) technology by JNCASR uses which of the following approaches to enable repeated imaging cycles?",
+options:["Multiple coloured fluorescent markers","A single fluorescent marker with repeated imaging cycles","Radioactive isotope tagging","Electron beam-assisted microscopy"],
+answer:1
+},
+{
+q:"According to researchers, the newly developed CLEAR technology has significant potential for the early diagnosis of which of the following conditions?",
+options:["Tuberculosis and malaria","Cancer and neurological disorders","Diabetes and hypertension","Cardiovascular diseases and asthma"],
+answer:1
+},
+{
+q:"The Cleavable Light-Erased Antibody Reporter (CLEAR) technology has been developed under the leadership of which scientist at the Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR)?",
+options:["Ajay Kumar Sood","Sarit S Agasti","Samir V Kamat","Gagandeep Kang"],
+answer:1
+},
+{
+q:"The Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR), which developed the CLEAR technology, is an autonomous institution functioning under which ministry/department?",
+options:["Ministry of Health and Family Welfare","Department of Science and Technology (DST)","Department of Biotechnology (DBT)","Council of Scientific and Industrial Research (CSIR)"],
+answer:1
+},
+{
+q:"The headquarters of the Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR) is located in which of the following cities?",
+options:["Hyderabad","Pune","Bengaluru","Chennai"],
+answer:2
+},
+{
+q:"The National Credit Guarantee Trustee Company Ltd (NCGTC) has enhanced the maximum eligible loan limit under the Credit Guarantee Scheme for Microfinance Institutions (CGSMFI) 2.0 for Microfinance Institutions (MFIs) having Assets Under Management (AUM) of ₹2,000 crore or more. The revised maximum eligible loan limit is:",
+options:["₹500 crore","₹750 crore","₹1,000 crore","₹1,500 crore"],
+answer:2
+},
+{q:"The Bharath Digital Infrastructure Association (BDIA) recently launched \"Bharat Digital Samvad\", India's first dedicated national forum focusing on digital sovereignty and infrastructure policy. The initiative aims to promote Data Swaraj and prepare a policy roadmap for India's digital future. Where was Bharat Digital Samvad launched?", options:["Bengaluru","Hyderabad","New Delhi","Mumbai"], answer:2},
+
+{q:"The Bharath Digital Infrastructure Association (BDIA) launched Bharat Digital Samvad with the objective of promoting India's digital sovereignty. Which of the following best describes the primary purpose of this national forum?", options:["To establish a unified national cyber command","To promote digital sovereignty and formulate a policy roadmap for India's digital future","To replace the Digital India Mission with a new governance framework","To regulate cryptocurrency exchanges under a single authority"], answer:1},
+
+{q:"The concept of Data Swaraj, highlighted during the launch of Bharat Digital Samvad, primarily emphasizes India's sovereign control over which of the following aspects?", options:["Digital payments, telecom licensing, and semiconductor manufacturing only","Data collection, data storage, data governance, and data monetisation","Social media regulation, cloud taxation, and internet censorship","Artificial Intelligence, blockchain, and quantum computing alone"], answer:1},
+
+{q:"The Bharath Digital Infrastructure Association (BDIA) stated that the launch of Bharat Digital Samvad would contribute towards India's ambitious digital economy target. According to the announcement, India aims to build a digital economy worth approximately:", options:["USD 500 billion by 2028","USD 750 billion by 2030","USD 1 trillion by 2030","USD 1.5 trillion by 2035"], answer:2},
+
+{q:"Which of the following groups was NOT specifically mentioned as one of the participants in Bharat Digital Samvad, India's first dedicated national forum on digital sovereignty?", options:["Cloud Infrastructure Leaders","Cybersecurity Specialists","Agricultural Scientists","DPI Stakeholders"], answer:2},
+
+{q:"The Indian Council of Medical Research (ICMR) organized the event titled \"Medical Innovations Patent Mitra: Innovators-to-Industry (I2I) Connect\" with the objective of strengthening India's biomedical innovation ecosystem. Where was this event organized?", options:["Hyderabad","Bengaluru","New Delhi","Pune"], answer:2},
+
+{q:"The Medical Innovations Patent Mitra – Innovators-to-Industry (I2I) Connect, organized by the Indian Council of Medical Research (ICMR), primarily aimed at achieving which of the following objectives?", options:["Expanding medical tourism across India","Promoting biomedical innovation, strengthening technology transfer, and encouraging commercialization of public health technologies","Increasing pharmaceutical exports through tax incentives","Establishing a national biotechnology university"], answer:1},
+
+{q:"During the Medical Innovations Patent Mitra – I2I Connect programme, the Indian Council of Medical Research (ICMR) released several important publications. Which of the following reports was released during the event?", options:["National Digital Health Index Report","Indian Biomedical Patent Landscape Report","National Biotechnology Innovation Report","Healthcare Technology Adoption Index"], answer:1},
+
+{q:"At the Medical Innovations Patent Mitra – I2I Connect, the Indian Council of Medical Research (ICMR) transferred technologies to industry partners to promote commercialization. How many technologies were transferred during the event?", options:["25","33","41","50"], answer:2},
+
+{q:"The Indian Council of Medical Research (ICMR) announced the first-ever transfer of biomaterials related to which of the following viruses during the Medical Innovations Patent Mitra – I2I Connect programme?", options:["Nipah Virus and Zika Virus","Chandipura Virus and Kyasanur Forest Disease (KFD) Virus","Japanese Encephalitis Virus and Dengue Virus","Mpox Virus and Influenza Virus"], answer:1},
+
+{q:"Among the technologies transferred by the Indian Council of Medical Research (ICMR) during the Innovators-to-Industry (I2I) Connect programme were vaccines developed for which of the following diseases?", options:["Cholera and Plague","Typhoid and Paratyphoid","Rabies and Tetanus","Hepatitis B and Polio"], answer:1},
+
+{q:"The diagnostic technologies transferred during the ICMR Medical Innovations Patent Mitra – I2I Connect programme included solutions for which of the following diseases?", options:["Malaria and Kala-azar","Tuberculosis and Mpox","COVID-19 and Influenza","Dengue and Chikungunya"], answer:1},
+
+{q:"The Indian Council of Medical Research (ICMR) traces its origin to the establishment of the Indian Research Fund Association (IRFA). In which year was the organization originally established?", options:["1907","1911","1920","1947"], answer:1},
+
+{q:"The Indian Research Fund Association (IRFA) was renamed as the Indian Council of Medical Research (ICMR) after Independence. In which year was this renaming carried out?", options:["1948","1949","1950","1952"], answer:1},
+
+{q:"The Indian Council of Medical Research (ICMR) functions under which of the following Ministries of the Government of India?", options:["Ministry of Science and Technology","Ministry of Education","Ministry of Health and Family Welfare","Ministry of Chemicals and Fertilizers"], answer:2},
+
+{q:"During the 37th Foundation Day celebrations of the Jawaharlal Nehru Port Authority (JNPA), Union Minister Sarbananda Sonowal, Ministry of Ports, Shipping and Waterways (MoPSW), launched the Logistics Port Performance Index (LPPI) for which financial year?", options:["FY 2023–24","FY 2024–25","FY 2025–26","FY 2026–27"], answer:1},
+
+{q:"The Logistics Port Performance Index (LPPI) launched during the 37th Foundation Day of the Jawaharlal Nehru Port Authority (JNPA) has been developed under which framework?", options:["PM Gati Shakti Framework","Maritime India Vision Framework","Sagar Aankalan Framework","National Logistics Portal Framework"], answer:2},
+
+{q:"The Logistics Port Performance Index (LPPI) has been introduced primarily to evaluate and improve the operational performance of Indian ports. Which of the following cargo segments is NOT among the three major segments assessed under the index?", options:["Dry Bulk Cargo","Liquid Bulk Cargo","Container Cargo","Air Cargo"], answer:3},
+
+{q:"During the 37th Foundation Day celebrations of the Jawaharlal Nehru Port Authority (JNPA), Union Minister Sarbananda Sonowal launched several digital initiatives. Which of the following platforms introduced the 24×7 Grievance Redressal Module?", options:["e-Samudra","e-Navik","Port Community System","Sagar Setu"], answer:1},
+
+{q:"Which of the following digital initiatives launched during the 37th Foundation Day of the Jawaharlal Nehru Port Authority (JNPA) enables online registration of ships through a dedicated digital platform?", options:["Medical Practitioner Module","Unified Ship Recycling Credit Note Module","Ship Registration Module on the e-Samudra Platform","24×7 Grievance Redressal Module under e-Navik"], answer:2},
+
+{q:"The Government of India (GoI) has notified two new Special Economic Zones (SEZs) in Puducherry to strengthen India's industrial, manufacturing, technology, and services ecosystem. Which of the following Special Economic Zones have been notified?", options:["Electronics Manufacturing SEZ and Biotechnology SEZ","Information Technology/Information Technology Enabled Services (IT/ITES) SEZ and Multi-Sector SEZ","Textile SEZ and Pharmaceutical SEZ","Defence Manufacturing SEZ and Food Processing SEZ"], answer:1},
+
+{q:"The Government of India (GoI) recently notified two Special Economic Zones (SEZs) in Puducherry with an investment commitment aimed at boosting industrial growth and exports. What is the proposed investment for the project?", options:["₹1,250 crore","₹1,650 crore","₹1,975 crore","₹2,250 crore"], answer:2},
+
+{q:"The newly notified Information Technology/Information Technology Enabled Services (IT/ITES) SEZ and Multi-Sector SEZ in Puducherry were approved by which authority before being notified by the Government of India?", options:["National Investment and Infrastructure Fund (NIIF)","Board of Approval for Special Economic Zones (SEZs)","NITI Aayog","Department for Promotion of Industry and Internal Trade (DPIIT)"], answer:1},
+
+{q:"The two newly notified Special Economic Zones (SEZs) in Puducherry have gained significance as they represent the first such project in India to be developed by which of the following bodies?", options:["State Industrial Development Corporation","Municipality","Private Industrial Consortium","Special Purpose Vehicle (SPV)"], answer:1},
+
+{q:"The Government of India (GoI) has notified two Special Economic Zones (SEZs) in Puducherry covering a total area of:", options:["6.5230 hectares","7.8420 hectares","8.6230 hectares","9.5000 hectares"], answer:2},
+
+{q:"Union Minister Piyush Goyal, Ministry of Commerce and Industry (MoC&I), undertook a three-day official visit to Canada from May 25–27, 2026, to advance negotiations on the India–Canada Comprehensive Economic Partnership Agreement (CEPA). Which two Canadian cities were covered during the visit?", options:["Montreal and Vancouver","Ottawa and Toronto","Calgary and Ottawa","Toronto and Quebec City"], answer:1},
+
+{q:"The primary objective of Union Minister Piyush Goyal's official visit to Canada from May 25–27, 2026, was to advance negotiations related to which of the following agreements?", options:["Comprehensive and Progressive Agreement for Trans-Pacific Partnership (CPTPP)","India–Canada Comprehensive Economic Partnership Agreement (CEPA)","Regional Comprehensive Economic Partnership (RCEP)","Foreign Investment Promotion and Protection Agreement (FIPA)"], answer:1},
+
+{q:"During his visit to Ottawa, Union Minister Piyush Goyal held a series of high-level meetings with the Prime Minister of Canada. Who is the Prime Minister mentioned in this context?", options:["Justin Trudeau","Mark Carney","Pierre Poilievre","Chrystia Freeland"], answer:1},
+
+{q:"During his official visit to Toronto, Union Minister Piyush Goyal interacted with which of the following groups to strengthen technology and business cooperation between India and Canada?", options:["Canada Innovation Council","Canada–India Tech Connect","Digital Canada Forum","Canada Startup Mission"], answer:1},
+
+{q:"India and Canada have set a target of achieving bilateral trade of approximately how much by the year 2030?", options:["USD 30 billion","USD 40 billion","USD 50 billion","USD 75 billion"], answer:2},
+
+{q:"The capital city and official currency of Canada, which featured in Union Minister Piyush Goyal's recent visit, are respectively:", options:["Toronto – Canadian Dollar","Ottawa – Canadian Dollar","Ottawa – US Dollar","Montreal – Canadian Dollar"], answer:1},
+
+{q:"The Prime Minister Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi), a micro-credit scheme launched by the Ministry of Housing and Urban Affairs (MoH&UA), recently completed how many years of operation?", options:["Four years","Five years","Six years","Seven years"], answer:2},
+
+{q:"The Prime Minister Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi) is a flagship micro-credit scheme implemented by which Ministry of the Government of India?", options:["Ministry of Micro, Small and Medium Enterprises","Ministry of Rural Development","Ministry of Housing and Urban Affairs","Ministry of Finance"], answer:2},
+
+{q:"As part of the celebrations marking six years of PM SVANidhi, credit cards and loan sanction letters were distributed to street vendors belonging to which State?", options:["Assam","Tripura","Meghalaya","Manipur"], answer:1},
+
+{q:"Over the six years since its launch, the Prime Minister Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi) has facilitated approximately how many loans?", options:["85 lakh","95 lakh","1.12 crore","1.50 crore"], answer:2},
+
+{q:"According to the latest update on PM SVANidhi, more than how many loans have been facilitated in the North-Eastern (NE) region?", options:["1.75 lakh","2.10 lakh","2.59 lakh","3.25 lakh"], answer:2},
+
+{q:"President Droupadi Murmu visited Sikkim from May 26–28, 2026, primarily to participate in celebrations commemorating which milestone in the State's history?", options:["25 years of Statehood","40 years of Statehood","50 years of Statehood (Golden Jubilee)","75 years of Independence"], answer:2},
+
+{q:"During her official visit to Sikkim, President Droupadi Murmu flagged off the 'Pink City Runners' at Ridge Park in Gangtok. These vehicles were launched primarily for the benefit of:", options:["Senior citizens","Women","School students","Tourists"], answer:1},
+
+{q:"Sikkim was officially declared a fully literate state under the Ministry of Education's ULLAS initiative. It became which numbered state in India to achieve this distinction?", options:["Third","Fourth","Fifth","Sixth"], answer:2},
+
+{q:"Following its declaration as a fully literate state under the ULLAS initiative, Sikkim also became which numbered North-Eastern state to achieve this milestone after Mizoram and Tripura?", options:["First","Second","Third","Fourth"], answer:2},
+
+{q:"Union Minister Manohar Lal Khattar, Ministry of Housing and Urban Affairs (MoHUA), recently launched the 'Swacch Application (App)' to strengthen the implementation of the Swachh Bharat Mission (SBM). The application has been introduced primarily for improving cleanliness in which of the following areas?", options:["Rural Panchayat areas","Municipal areas","Industrial corridors","National Highway corridors"], answer:1},
+
+{q:"The 'Swacch Application (App)', launched by Union Minister Manohar Lal Khattar under the Swachh Bharat Mission (SBM), was officially launched in which of the following cities?", options:["Bhubaneswar","Kolkata","Patna","Ranchi"], answer:1},
+
+{q:"The launch of the 'Swacch Application (App)' under the Swachh Bharat Mission (SBM) took place in the presence of which prominent political leader from West Bengal?", options:["Mamata Banerjee","Suvendu Adhikari","Jagdeep Dhankhar","Dilip Ghosh"], answer:1},
+
+{q:"During the initial implementation phase of the 'Swacch Application (App)', launched by the Ministry of Housing and Urban Affairs (MoHUA), the application will be rolled out across how many municipalities?", options:["5 municipalities","10 municipalities","20 municipalities","25 municipalities"], answer:1},
+
+{q:"ArcelorMittal Nippon Steel India (AM/NS India) and New Age Makers Institute of Technology (NAMTECH) recently secured approval from the National Steering Committee (NSC) for a Strategic Investment Plan (SIP) under the Pradhan Mantri Skilling, Employment Transformation through IT (PM-SETU). The approved Strategic Investment Plan (SIP) is worth:", options:["₹150.50 crore","₹175.80 crore","₹200.21 crore","₹225.75 crore"], answer:2},
+
+{q:"The Strategic Investment Plan (SIP) approved under the Pradhan Mantri Skilling, Employment Transformation through IT (PM-SETU) will be implemented for which Industrial Training Institute (ITI) Cluster?", options:["Bhubaneswar ITI Cluster","Visakhapatnam ITI Cluster","Chennai ITI Cluster","Nagpur ITI Cluster"], answer:1},
+
+{q:"The National Steering Committee (NSC) approved the Strategic Investment Plan (SIP) for the Visakhapatnam ITI Cluster during its third meeting held at which of the following locations?", options:["Skill India Centre, Hyderabad","Kaushal Bhawan, New Delhi","Vigyan Bhawan, New Delhi","India Habitat Centre, New Delhi"], answer:1},
+
+{q:"The Visakhapatnam Industrial Training Institute (ITI) Cluster, which received National Steering Committee (NSC) approval under PM-SETU, is located in which Indian State?", options:["Tamil Nadu","Odisha","Andhra Pradesh","Telangana"], answer:2},
+
+{q:"The Border Roads Organisation (BRO) celebrated the 37th Raising Day of Project UDAYAK on 1 June 2026. Project UDAYAK primarily focuses on the development and maintenance of strategic road infrastructure in which two States?", options:["Assam and Meghalaya","Arunachal Pradesh and Assam","Nagaland and Manipur","Arunachal Pradesh and Sikkim"], answer:1},
+
+{q:"Project UDAYAK of the Border Roads Organisation (BRO) is headquartered at which of the following places?", options:["Tinsukia","Doomdooma","Itanagar","Dibrugarh"], answer:1},
+
+{q:"The Border Roads Organisation (BRO) stated that Project UDAYAK is responsible for maintaining and developing a strategic road network covering approximately:", options:["1,125 km","1,457 km","1,620 km","1,890 km"], answer:1},
+
+{q:"One of the major strategic objectives of Project UDAYAK, celebrated during its 37th Raising Day, is to enhance connectivity along which of the following regions?", options:["India–Bangladesh border and Siliguri Corridor","Line of Actual Control (LAC) and Indo–Myanmar border","Western Coastal Corridor and Arabian Sea coastline","India–Nepal border and Terai region"], answer:1},
+
+{q:"The Border Roads Organisation (BRO), which celebrated the 37th Raising Day of Project UDAYAK, functions under which Ministry of the Government of India?", options:["Ministry of Home Affairs","Ministry of Road Transport and Highways","Ministry of Defence","Ministry of Development of North Eastern Region"], answer:2},
+
+{q:"The Border Roads Organisation (BRO), responsible for constructing and maintaining strategic roads across India, was established in which year?", options:["1958","1960","1962","1965"], answer:1},
+
+{q:"The Employees' State Insurance Corporation (ESIC), functioning under the Ministry of Labour and Employment, has launched a centralized online patient feedback system across the country. The primary objective of this initiative is to:", options:["Introduce cashless treatment in private hospitals","Improve healthcare quality and patient-centric service delivery","Replace physical outpatient registration completely","Digitize insurance premium collection"], answer:1},
+
+{q:"The newly launched centralized online patient feedback system by the Employees' State Insurance Corporation (ESIC) incorporates which of the following features to enhance patient participation?", options:["SMS feedback links, QR-code based feedback, multilingual support, OTP verification and real-time dashboards","Facial recognition-based hospital entry only","Blockchain-based patient record storage exclusively","Satellite-based hospital monitoring system"], answer:0},
+
+{q:"The centralized online patient feedback system introduced by the Employees' State Insurance Corporation (ESIC) will be implemented across which of the following healthcare institutions?", options:["Only ESIC Medical Colleges","Only ESIC Model Hospitals","All ESIC hospitals and dispensaries across India","Only ESIC specialty hospitals in metropolitan cities"], answer:2},
+
+{q:"The Employees' State Insurance Corporation (ESIC), which recently launched the centralized online patient feedback system, was established in which year?", options:["1948","1950","1952","1955"], answer:2},
+
+{q:"The Employees' State Insurance Corporation (ESIC) administers social security benefits under which of the following legislations?", options:["Employees' Provident Funds and Miscellaneous Provisions Act, 1952","Employees' State Insurance Act, 1948","Code on Social Security, 2020","Factories Act, 1948"], answer:1},
+
+{q:"The Employees' State Insurance Corporation (ESIC), which recently launched a centralized online patient feedback system, operates under the guiding motto:", options:["Health Security for Every Citizen","Social Security to Workers","Healthy India, Prosperous India","Healthcare for Every Employee"], answer:1},
+
+{q:"Union Minister Jyotiraditya M. Scindia launched Mission 'Senehjori' with the objective of transforming Assam's Muga Silk into a globally recognized luxury brand. The mission has been launched under the joint collaboration of the Ministry of Development of North Eastern Region (MDoNER), Government of Assam, Central Silk Board and which other Ministry?", options:["Ministry of Commerce and Industry","Ministry of Textiles","Ministry of Rural Development","Ministry of MSME"], answer:1},
+
+{q:"Mission 'Senehjori', launched to strengthen Assam's Muga Silk sector, has been announced with an overall financial outlay of approximately:", options:["₹250–275 crore","₹396–411 crore","₹450–475 crore","₹500–525 crore"], answer:1},
+
+{q:"Mission 'Senehjori' has been planned for implementation over which of the following time periods?", options:["2025–2027","2026–2028","2026–2029","2027–2030"], answer:1},
+
+{q:"The recently launched Mission 'Senehjori' aims to directly benefit approximately how many rearer and weaver families engaged in the Muga Silk sector of Assam?", options:["1.8 lakh families","2.2 lakh families","2.6 lakh families","3.5 lakh families"], answer:2},
+
+{q:"Mission 'Senehjori' primarily focuses on strengthening Muga Silk production across how many Muga-producing districts of Assam?", options:["Five districts","Six districts","Eight districts","Ten districts"], answer:2},
+
+{q:"Which of the following is NOT one of the major objectives of Mission 'Senehjori' launched for the development of Assam's Muga Silk ecosystem?", options:["Increasing exports of Muga Silk","Promoting silk tourism","Establishing modern reeling units","Setting up offshore petroleum refineries"], answer:3},
+
+{q:"Muga Silk, which is being promoted globally under Mission 'Senehjori', is exclusively associated with which Indian State?", options:["West Bengal","Assam","Sikkim","Meghalaya"], answer:1},
+
+{q:"The famous Muga Silk, popularly known as the 'Golden Silk of Assam', received its Geographical Indication (GI) Tag in which year?", options:["2005","2007","2009","2011"], answer:1},
+
+{q:"The Central Silk Board, one of the implementing agencies of Mission 'Senehjori', was established in which year?", options:["1945","1948","1952","1956"], answer:1},
+
+{q:"The Central Silk Board, which functions under the Ministry of Textiles, has its headquarters located in which city?", options:["Hyderabad","Bengaluru","Chennai","Mysuru"], answer:1},
+
+{q:"Meesho, in collaboration with the Bombay Stock Exchange (BSE), launched 'Project Shikhar' to prepare high-performing Micro, Small and Medium Enterprises (MSMEs) and digital sellers for public listing. The initiative primarily aims to facilitate listing on which platform?", options:["National Stock Exchange Main Board","BSE SME Platform","India International Exchange","Social Stock Exchange"], answer:1},
+
+{q:"Project Shikhar, jointly launched by Meesho and the Bombay Stock Exchange (BSE), was announced on which date?", options:["1 June 2026","2 June 2026","5 June 2026","10 June 2026"], answer:1},
+
+{q:"Which of the following groups has been specifically identified as the target beneficiaries of Project Shikhar launched by Meesho and the Bombay Stock Exchange (BSE)?", options:["Large manufacturing companies","High-performing MSMEs and independent e-commerce sellers on the Meesho platform","Public Sector Enterprises","Foreign institutional investors"], answer:1},
+
+{q:"Which of the following is NOT one of the major support services provided under Project Shikhar to prepare businesses for Initial Public Offerings (IPOs)?", options:["Company structuring","Compliance guidance","Governance improvement","Direct equity investment by the Government"], answer:3},
+
+{q:"Project Shikhar has been introduced primarily to bridge which major challenge faced by India's growing digital-first businesses?", options:["Export licensing gap","Capital access gap","Foreign exchange shortage","Raw material availability"], answer:1},
+
+{q:"The Bombay Stock Exchange (BSE), which partnered with Meesho to launch Project Shikhar, was established in which year?", options:["1865","1875","1885","1895"], answer:1},
+
+{q:"The BSE SME Platform, which will facilitate listing under Project Shikhar, was launched in which year?", options:["2010","2011","2012","2013"], answer:2},
+
+{q:"Chandigarh University, in collaboration with Intel India, has established India's first IndiaAI Data Lab with the objective of enhancing student capabilities in which of the following fields?", options:["Biotechnology and Pharmaceutical Sciences","Artificial Intelligence (AI), Data Science and emerging technologies","Space Science and Satellite Engineering","Marine Biology and Oceanography"], answer:1},
+
+{q:"India's first IndiaAI Data Lab has been established by Chandigarh University in collaboration with which technology company?", options:["Microsoft India","Intel India","Google India","IBM India"], answer:1},
+
+{q:"The IndiaAI Data Lab established at Chandigarh University will support practical training, innovation, research, hackathons and industry collaboration while introducing which of the following new academic programmes?", options:["MBA Business Analytics and B.Com FinTech","MCA Data Science and BCA Data Science","M.Tech Robotics and B.Tech AI","M.Sc Cyber Security and B.Sc Cloud Computing"], answer:1}
+
+];
+
+// ===============================
+// VARIABLES
+// ===============================
+
+let userAnswers = new Array(questions.length).fill(null);
+
+let markedForReview = new Array(questions.length).fill(false);
+
+let submitted = false;
+
+// ===============================
+// LOAD QUIZ
+// ===============================
+
+function loadQuiz(){
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((question,index)=>{
+
+        const qDiv = document.createElement("div");
+
+        qDiv.classList.add("question");
+
+        qDiv.id = `question_${index}`;
+
+        qDiv.innerHTML = `
+        <h3>Q${index+1}. ${question.q}</h3>
+        `;
+
+        question.options.forEach((option,optIndex)=>{
+
+            const opt = document.createElement("div");
+
+            opt.classList.add("option");
+
+            opt.innerText = option;
+
+            opt.onclick = ()=>selectOption(index,optIndex,opt);
+
+            opt.id = `q${index}_opt${optIndex}`;
+
+            qDiv.appendChild(opt);
+
+        });
+
+        // MARK BUTTON
+
+        const markBtn = document.createElement("button");
+
+        markBtn.innerText = "Mark For Review";
+
+        markBtn.classList.add("mark-btn");
+
+        markBtn.onclick = ()=>toggleMark(index,markBtn);
+
+        qDiv.appendChild(markBtn);
+
+        // CLEAR BUTTON
+
+        const clearBtn = document.createElement("button");
+
+        clearBtn.innerText = "Clear";
+
+        clearBtn.classList.add("clear-btn");
+
+        clearBtn.onclick = ()=>clearAnswer(index);
+
+        qDiv.appendChild(clearBtn);
+
+        quizDiv.appendChild(qDiv);
+
+    });
+
+}
+
+// ===============================
+// SELECT OPTION
+// ===============================
+
+function selectOption(qIndex,optIndex,element){
+
+    if(submitted) return;
+
+    userAnswers[qIndex] = optIndex;
+
+    const options = document.querySelectorAll(`[id^="q${qIndex}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+}
+
+// ===============================
+// MARK FOR REVIEW
+// ===============================
+
+function toggleMark(index,button){
+
+    markedForReview[index] = !markedForReview[index];
+
+    const questionBox = document.getElementById(`question_${index}`);
+
+    if(markedForReview[index]){
+
+        button.classList.add("marked");
+
+        button.innerText = "Marked For Review";
+
+        questionBox.classList.add("review-marked");
+
+    }else{
+
+        button.classList.remove("marked");
+
+        button.innerText = "Mark For Review";
+
+        questionBox.classList.remove("review-marked");
+
+    }
+
+}
+
+// ===============================
+// CLEAR ANSWER
+// ===============================
+
+function clearAnswer(index){
+
+    if(submitted) return;
+
+    userAnswers[index] = null;
+
+    const options = document.querySelectorAll(`[id^="q${index}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+}
+
+// ===============================
+// SUBMIT QUIZ
+// ===============================
+
+function submitQuiz(){
+
+    if(submitted) return;
+
+    submitted = true;
+
+    clearInterval(timer);
+
+    let score = 0;
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        if(userAns === null){
+
+            unansweredCount++;
+
+        }
+        else if(userAns === question.answer){
+
+            score += 1;
+            correctCount++;
+
+        }
+        else{
+
+            score -= 0.25;
+            wrongCount++;
+
+        }
+
+    });
+
+    let attempted = correctCount + wrongCount;
+
+    let accuracy = attempted > 0
+    ? ((correctCount/attempted)*100).toFixed(2)
+    : 0;
+
+    document.body.innerHTML = `
+
+    <div class="container">
+
+        <div class="result-box">
+
+            <h1>Quiz Submitted ✅</h1>
+
+            <h2>Total Score: ${score.toFixed(2)}</h2>
+
+            <h3>Correct Answers: ${correctCount}</h3>
+
+            <h3>Wrong Answers: ${wrongCount}</h3>
+
+            <h3>Unanswered Questions: ${unansweredCount}</h3>
+
+            <h3>Accuracy: ${accuracy}%</h3>
+
+            <button class="review-btn" onclick="reviewAnswers()">
+            Review Answers
+            </button>
+
+            <div id="reviewSection"></div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+// ===============================
+// REVIEW ANSWERS
+// ===============================
+
+function reviewAnswers(){
+
+    const reviewSection = document.getElementById("reviewSection");
+
+    let html = `<h1 style="margin-top:40px;">Review Section</h1>`;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        let status = "";
+        let marks = "";
+
+        if(userAns === null){
+
+            status = `<span class="unanswered">Unanswered</span>`;
+            marks = `0 Marks`;
+
+        }
+        else if(userAns === question.answer){
+
+            status = `<span class="correct">Correct ✅</span>`;
+            marks = `+1 Mark`;
+
+        }
+        else{
+
+            status = `<span class="wrong">Wrong ❌</span>`;
+            marks = `-0.25 Mark`;
+
+        }
+
+        html += `
+
+        <div class="review-question">
+
+            <h3>Q${index+1}. ${question.q}</h3>
+
+            <p>${status}</p>
+
+            <p><b>Marks:</b> ${marks}</p>
+
+            <p>
+            <b>Your Answer:</b>
+            ${
+                userAns === null
+                ? "Not Attempted"
+                : question.options[userAns]
+            }
+            </p>
+
+            <div class="correct-answer">
+            <b>Correct Answer:</b>
+            ${question.options[question.answer]}
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    reviewSection.innerHTML = html;
+
+}
+
+// ===============================
+// TIMER
+// ===============================
+
+let time = 1800;
+
+let timer;
+
+let isPaused = false;
+
+function startTimer(){
+
+    timer = setInterval(()=>{
+
+        if(!isPaused){
+
+            let minutes = Math.floor(time/60);
+
+            let seconds = time%60;
+
+            document.getElementById("timer").innerText =
+            `Time Left: ${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+            time--;
+
+            if(time < 0){
+
+                clearInterval(timer);
+
+                alert("Time is up! Quiz auto-submitted.");
+
+                submitQuiz();
+
+            }
+
+        }
+
+    },1000);
+
+}
+
+// ===============================
+// PAUSE TIMER
+// ===============================
+
+function pauseTimer(){
+
+    if(submitted) return;
+
+    isPaused = true;
+
+    document.getElementById("pauseBtn").disabled = true;
+
+    document.getElementById("resumeBtn").disabled = false;
+
+    // Disable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.add("disabled-option");
+    });
+
+    // Disable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = true;
+        btn.classList.add("disabled-btn");
+    });
+
+}
+// ===============================
+// RESUME TIMER
+// ===============================
+
+function resumeTimer(){
+
+    if(submitted) return;
+
+    isPaused = false;
+
+    document.getElementById("pauseBtn").disabled = false;
+
+    document.getElementById("resumeBtn").disabled = true;
+
+    // Enable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.remove("disabled-option");
+    });
+
+    // Enable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = false;
+        btn.classList.remove("disabled-btn");
+    });
+
+}
+// ===============================
+
+loadQuiz();
+
+startTimer();
+
+</script>
+
+</body>
+</html>
